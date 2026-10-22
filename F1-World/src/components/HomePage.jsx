@@ -121,15 +121,23 @@ export default function HomePage() {
                 "--team-color": `#${driver.team_colour}`,
               }}
             >
-              <label className="avatar">{driver.position_current}°</label>
+              <div className="card-header">
+                <label className="avatar">{driver.position_current}°</label>
 
-              <label className="info">
-                <span className="info-1">{driver.full_name}</span>
+                <div className="info">
+                  <span className="info-1">{driver.full_name}</span>
+
+                  <div className="content-1">
+                    {driver.team_name?.toUpperCase()}
+                  </div>
+                </div>
+              </div>
+
+              <div className="card-content">
                 <span className="info-2">{driver.points_current} PT</span>
-              </label>
 
-              <div className="content-1">{driver.team_name?.toUpperCase()}</div>
-              <div className="content-2">{driver.country_code}</div>
+                <div className="content-2">{driver.country_code}</div>
+              </div>
             </div>
           </Col>
         ))}

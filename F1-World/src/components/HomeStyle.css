@@ -12,181 +12,88 @@
   }
 }
 
-/* custom cards */
+/* DRIVER CARDS */
 .card-custom {
-  width: 230px;
-  height: 190px;
-  border-radius: 20px;
-  /* background: linear-gradient(145deg, #242429, #242429); */
-  /* box-shadow:
-    2px 3px 3px #24242993,
-    2px 3px 3px #24242993; */
+  width: 250px;
+  min-height: 160px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: #242429;
+  border-top: 2px solid var(--team-color);
+  border-radius: 15px;
+  color: white;
+  box-sizing: border-box;
 }
 
-/* CARD BACKGROUNDS */
-
-.card-custom.card-1 {
-  background: #242429;
-  border-top: 1.5px solid;
-  border-color: var(--team-color);
+/* driver header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.card-custom.card-2 {
-  background: #242429;
-  border-top: 1.5px solid;
-  border-color: var(--team-color);
-}
-
-.card-custom.card-3 {
-  background: #242429;
-  border-top: 1.5px solid;
-  border-color: var(--team-color);
-}
-
-/* common elements */
+/* driver position */
 .avatar {
   width: 45px;
   height: 45px;
-  display: inline-block;
-  margin: 30px 15px 20px 25px;
-  border-radius: 14px;
-  text-align: center;
-  line-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #34363c;
+  border-radius: 12px;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
+/* driver info */
 .info {
-  display: inline-block;
-  vertical-align: top;
-  margin-top: 33px;
-  width: 95px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
 }
 
 .info-1 {
-  display: inline-block;
-  height: 20px;
-  width: 100%;
-  border-radius: 6px;
-  line-height: 20px;
-  font-size: 11px;
-  font-weight: bold;
-  padding-left: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .info-2 {
-  display: inline-block;
-  height: 11px;
-  width: 50%;
-  border-radius: 3px;
-  line-height: 11px;
-  font-size: 9px;
-  font-weight: bold;
-  padding-left: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #a5a5ad;
+  align-self: flex-start;
+  transform: translateX(5px);
+  border-bottom: 1px solid gray;
+}
+
+/* card content */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .content-1 {
-  width: 80%;
-  height: 40px;
-  margin: auto;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  font-weight: bold;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--team-color);
 }
 
 .content-2 {
-  width: 60%;
-  height: 18px;
-  margin: 10px 0 0 20px;
-  border-radius: 6px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  font-weight: bold;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
-/* custom card-1 */
-.card-custom.card-1 .avatar {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-1 .info-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-1 .info-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-.card-custom.card-1 .content-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-1 .content-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-/* custom card-2 */
-.card-custom.card-2 .avatar {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-2 .info-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-2 .info-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-2 .content-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-2 .content-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-/* custom card-3 */
-.card-custom.card-3 .avatar {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-3 .info-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-3 .info-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-3 .content-1 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-.card-custom.card-3 .content-2 {
-  background-color: #ffffff2d;
-  color: white;
-}
-
-/* custom cards 2 */
+/* CUSTOM CARDS */
 .card-custom-2 {
   background-color: #242429;
   color: white;
@@ -240,9 +147,32 @@
 
 @media (max-width: 575.98px) {
   .card-custom {
-    width: 200;
-    height: 180px;
-    padding: 0;
+    width: 250px;
+    height: auto;
+    min-height: 160px;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 45px;
+    height: 45px;
+  }
+
+  .info-1 {
+    font-size: 14px;
+  }
+
+  .info-2 {
+    font-size: 12px;
+  }
+
+  .content-1 {
+    font-size: 11px;
+  }
+
+  .content-2 {
+    font-size: 16px;
   }
 
   .card-custom p {

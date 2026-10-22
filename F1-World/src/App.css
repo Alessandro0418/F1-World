@@ -8,11 +8,12 @@
   font-variation-settings: "wdth" 100;
 }
 
-body {
-  background-image: url("/img/F1World-bg.jpg");
+html body {
+  background-color: #101114;
+  /* background-image: url("/img/F1World-bg.jpg");
   background-size: cover;
   background-repeat: no-repeat;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px); */
   font-family: "Saira", sans-serif;
   user-select: none;
 }
