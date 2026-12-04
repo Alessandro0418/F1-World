@@ -26,22 +26,80 @@ export default function HomePage() {
 
   useEffect(() => {
     async function fetchData() {
+      const CACHE_KEY = "f1world-championship";
+
+      const cachedResults = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+
+      if (cachedResults.length > 0) {
+        setResults(cachedResults);
+      }
+
       try {
+        let sessionsResponse = await fetch(
+          `https://api.openf1.org/v1/sessions?year=${currentYear}&session_name=Race`,
+        );
+
+        if (!sessionsResponse.ok) {
+          throw new Error("Could not fetch race sessions");
+        }
+
+        let sessionsData = await sessionsResponse.json();
+
+        if (sessionsData.length === 0) {
+          sessionsResponse = await fetch(
+            `https://api.openf1.org/v1/sessions?year=${currentYear - 1}&session_name=Race`,
+          );
+
+          if (!sessionsResponse.ok) {
+            throw new Error("Could not fetch previous race sessions");
+          }
+
+          sessionsData = await sessionsResponse.json();
+        }
+
+        if (sessionsData.length === 0) {
+          throw new Error("No race sessions found");
+        }
+
+        const cutoffTime = Date.now() - 30 * 60 * 1000;
+
+        const completedRaces = sessionsData
+          .filter((session) => {
+            return (
+              session.date_end &&
+              new Date(session.date_end).getTime() < cutoffTime
+            );
+          })
+          .sort((a, b) => new Date(b.date_start) - new Date(a.date_start));
+
+        if (completedRaces.length === 0) {
+          throw new Error("No completed races available");
+        }
+
+        const latestRace = completedRaces[0];
+
         const [resChampionship, resDrivers] = await Promise.all([
           fetch(
-            "https://api.openf1.org/v1/championship_drivers?session_key=latest",
+            `https://api.openf1.org/v1/championship_drivers?session_key=${latestRace.session_key}`,
           ),
-          fetch("https://api.openf1.org/v1/drivers?session_key=latest"),
+          fetch(
+            `https://api.openf1.org/v1/drivers?session_key=${latestRace.session_key}`,
+          ),
         ]);
 
         if (!resChampionship.ok || !resDrivers.ok) {
-          throw new Error("Request failed");
+          throw new Error("Could not fetch championship data");
         }
 
         const resultsData = await resChampionship.json();
         const driversData = await resDrivers.json();
 
+        if (resultsData.length === 0) {
+          throw new Error("Championship data is empty");
+        }
+
         const driverMap = {};
+
         driversData.forEach((d) => {
           driverMap[d.driver_number] = {
             full_name: d.full_name,
@@ -69,15 +127,23 @@ export default function HomePage() {
           }));
 
         setResults(merged);
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify(merged));
+
+        setError(null);
       } catch (err) {
-        console.error(err);
-        setError("Could not fetch session data");
+        console.error("HomePage API error:", err);
+
+        if (cachedResults.length === 0) {
+          setError("Could not fetch championship data");
+        }
       } finally {
         setLoading(false);
       }
     }
+
     fetchData();
-  }, []);
+  }, [currentYear]);
 
   const [first, second, third] = results;
   const podium = [second, first, third].filter(Boolean); // sinistra, centro, destra
@@ -108,39 +174,47 @@ export default function HomePage() {
       </Row>
 
       <Row className="g-4">
-        {podium.map((driver, index) => (
-          <Col
-            key={driver.driver_number}
-            xs={12}
-            md={4}
-            className="d-flex justify-content-center"
-          >
-            <div
-              className={`card-custom card-${index + 1}`}
-              style={{
-                "--team-color": `#${driver.team_colour}`,
-              }}
+        {loading && results.length === 0 ? (
+          <Col xs={12} className="text-center text-secondary">
+            Loading championship standings...
+          </Col>
+        ) : error && results.length === 0 ? (
+          <Col xs={12} className="text-center text-danger">
+            {error}
+          </Col>
+        ) : (
+          podium.map((driver, index) => (
+            <Col
+              key={driver.driver_number}
+              xs={12}
+              md={4}
+              className="d-flex justify-content-center"
             >
-              <div className="card-header">
-                <label className="avatar">{driver.position_current}°</label>
+              <div
+                className={`card-custom card-${index + 1}`}
+                style={{
+                  "--team-color": `#${driver.team_colour}`,
+                }}
+              >
+                <div className="card-header">
+                  <label className="avatar">{driver.position_current}°</label>
 
-                <div className="info">
-                  <span className="info-1">{driver.full_name}</span>
-
-                  <div className="content-1">
-                    {driver.team_name?.toUpperCase()}
+                  <div className="info">
+                    <span className="info-1">{driver.full_name}</span>
+                    <div className="content-1">
+                      {driver.team_name?.toUpperCase()}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="card-content">
-                <span className="info-2">{driver.points_current} PT</span>
-
-                <div className="content-2">{driver.country_code}</div>
+                <div className="card-content">
+                  <span className="info-2">{driver.points_current} PT</span>
+                  <div className="content-2">{driver.country_code}</div>
+                </div>
               </div>
-            </div>
-          </Col>
-        ))}
+            </Col>
+          ))
+        )}
       </Row>
 
       <Row className="mt-5 gy-4">
