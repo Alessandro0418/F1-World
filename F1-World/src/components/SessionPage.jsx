@@ -154,7 +154,7 @@ export default function SessionPage() {
 
       <Row className="justify-content-center mb-5">
         <Col xs={12} md={10} lg={8}>
-          <div className="p-4 shadow-lg rounded-3 bg-dark text-white">
+          <div className="custom-results p-4 shadow-lg rounded-3 text-white">
             {loading && (
               <div className="text-center py-5">
                 <Spinner animation="border" variant="light" />
@@ -165,7 +165,13 @@ export default function SessionPage() {
             {error && <Alert variant="danger">{error}</Alert>}
 
             {!loading && !error && results.length > 0 && (
-              <Table striped bordered hover variant="dark" className="mt-3">
+              <Table
+                striped
+                bordered
+                hover
+                variant="dark"
+                className="mt-3 custom-results"
+              >
                 <thead>
                   <tr>
                     <th>Pos</th>

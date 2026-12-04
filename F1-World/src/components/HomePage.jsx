@@ -156,18 +156,18 @@ export default function HomePage() {
         </Col>
 
         {/* season ended */}
-        {/* <div className="d-flex justify-content-center align-content-center mb-1">
+        {/* <div className="d-flex justify-content-center align-content-center mb-1 mt-1">
           <div className="season-ended"></div>
         </div>
         <p className="text-center text-white fw-bold mt-0 mb-0 rounded-3">
-          2025 Season Ended
+          2026 Season Ended
         </p>
-        <div className="d-flex justify-content-center align-content-center mt-1 mb-2">
+        <div className="d-flex justify-content-center align-content-center mt-1 mb-3">
           <div className="season-ended"></div>
         </div> */}
         {/* ---------- */}
 
-        <p className="text-secondary text-center fw-bold">
+        <p className="text-secondary text-center fw-bold mt-2">
           <i class="bi bi-caret-down-fill"></i> Current top 3 drivers' world
           championship <i class="bi bi-caret-down-fill"></i>
         </p>
@@ -260,7 +260,7 @@ export default function HomePage() {
       <p className="text-white fs-3 mt-4 d-flex justify-content-center align-items-center card-animation-base">
         <i class="bi bi-caret-down-fill"></i>
       </p>
-      <footer className="bg-dark text-white pt-4 pb-2 mt-footer mb-5 rounded-4 border border-1 border-danger">
+      <footer className="custom-footer text-white pt-4 pb-2 mt-footer mb-5 rounded-4">
         <Container>
           <Row className="text-center text-md-start">
             <Col md={4} className="mb-3 mb-md-0">

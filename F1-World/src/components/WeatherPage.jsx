@@ -191,8 +191,8 @@ export default function WeatherPage() {
               <Row className="justify-content-center">
                 <Col xs={12} md={5} className="mb-4 mb-md-0">
                   <div
-                    className="p-4 bg-dark border rounded-3 text-white text-start shadow-lg"
-                    style={{ minHeight: "300px", border: "1px solid #444" }}
+                    className="custom-cards p-4 text-white text-start shadow-lg"
+                    style={{ minHeight: "300px" }}
                   >
                     <h5 className="fw-bold text-center mb-4">
                       <i className="bi bi-cloud-sun me-2 text-warning"></i>
@@ -223,8 +223,8 @@ export default function WeatherPage() {
 
                 <Col xs={12} md={5}>
                   <div
-                    className="p-4 bg-dark border rounded-3 text-white text-start shadow-lg"
-                    style={{ minHeight: "300px", border: "1px solid #444" }}
+                    className="custom-cards p-4 text-white text-start shadow-lg"
+                    style={{ minHeight: "300px" }}
                   >
                     <h5 className="fw-bold text-center mb-4">
                       <i className="bi bi-thermometer-half me-2 text-info"></i>

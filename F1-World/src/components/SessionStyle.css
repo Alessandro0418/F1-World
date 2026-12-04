@@ -1,5 +1,5 @@
 .custom-nav {
-  background: #242429;
+  background: #1a1a1a;
 }
 
 .custom-nav-effect {
@@ -36,4 +36,16 @@
 .custom-nav-effect:hover::after {
   width: 100%;
   transition: width 0.25s ease-in-out 0.25s;
+}
+
+/* custom classes */
+.custom-results {
+  background-color: #1a1a1ab2;
+  --bs-table-bg: #1a1a1a;
+  --bs-table-color: #ffffff;
+  --bs-table-striped-bg: #222222;
+  --bs-table-striped-color: #ffffff;
+  --bs-table-hover-bg: #2c2c2c;
+  --bs-table-hover-color: #ffffff;
+  --bs-table-border-color: #333333;
 }
